@@ -1,0 +1,55 @@
+name: Autograding Tests
+
+on:
+  push:
+    branches: [ main, solution ]
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: test1syntaxcheck
+      id: test1syntaxcheck
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 1: Syntax Check"
+        command: python3 -c "import json; json.load(open('notebook.ipynb'))"
+        timeout: 30
+        max-score: 9
+
+    - name: test2addnumbersfunctionality
+      id: test2addnumbersfunctionality
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 2: add_numbers Functionality"
+        command: jupyter nbconvert --to notebook --execute notebook.ipynb --stdout
+        timeout: 60
+        max-score: 45
+
+    - name: test3addnumberswithnegativenumbers
+      id: test3addnumberswithnegativenumbers
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: "Test 3: add_numbers with Negative Numbers"
+        command: jupyter nbconvert --to notebook --execute notebook.ipynb --stdout
+        timeout: 60
+        max-score: 46
+
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST1SYNTAXCHECK_RESULTS: "${{ steps.test1syntaxcheck.outputs.result }}"
+        TEST2ADDNUMBERSFUNCTIONALITY_RESULTS: "${{ steps.test2addnumbersfunctionality.outputs.result }}"
+        TEST3ADDNUMBERSWITHNEGATIVENUMBERS_RESULTS: "${{ steps.test3addnumberswithnegativenumbers.outputs.result }}"
+      with:
+        runners: test1syntaxcheck,test2addnumbersfunctionality,test3addnumberswithnegativenumbers

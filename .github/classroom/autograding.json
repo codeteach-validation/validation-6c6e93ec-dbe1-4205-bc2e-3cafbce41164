@@ -1,0 +1,34 @@
+{
+  "tests": [
+    {
+      "name": "Test 1: Syntax Check",
+      "run": "python3 -c \"import json; json.load(open('notebook.ipynb'))\"",
+      "points": 9,
+      "input": "",
+      "output": "",
+      "setup": "",
+      "timeout": 30,
+      "comparison": "exit_code"
+    },
+    {
+      "name": "Test 2: add_numbers Functionality",
+      "run": "jupyter nbconvert --to notebook --execute notebook.ipynb --stdout",
+      "points": 45,
+      "input": "",
+      "output": "3",
+      "setup": "",
+      "timeout": 60,
+      "comparison": "included"
+    },
+    {
+      "name": "Test 3: add_numbers with Negative Numbers",
+      "run": "jupyter nbconvert --to notebook --execute notebook.ipynb --stdout",
+      "points": 46,
+      "input": "",
+      "output": "-1",
+      "setup": "",
+      "timeout": 60,
+      "comparison": "included"
+    }
+  ]
+}
